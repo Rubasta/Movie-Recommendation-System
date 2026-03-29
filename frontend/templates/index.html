@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Movie Recommender</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>🎬 AI Movie Recommender</h1>
+
+    <section id="genre-section">
+      <h2>Select Your Preferences</h2>
+      <div id="genres" class="genres"></div>
+      <button onclick="startSession()">Get Recommendations</button>
+    </section>
+
+    <section id="recommendation-section" class="hidden">
+      <h2>Recommended Movies</h2>
+
+      <p id="history-label" class="hidden">
+        📜 Showing last recommendations
+      </p>
+
+      <div id="movies" class="movie-grid"></div>
+
+      <div class="controls">
+        <button onclick="loadRecommendations()">Continue</button>
+        <button onclick="loadLastRecommendations()">Last Suggestions</button>
+        <button onclick="resetSession()">Change Preferences</button>
+        <button onclick="endSession()">Quit</button>
+      </div>
+
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
